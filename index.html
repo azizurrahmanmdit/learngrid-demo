@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnGrid - Modern Education LMS Admin Dashboard Template for course management, student analytics, and instructor tracking.">
+  <meta name="keywords" content="LMS Admin Dashboard, Education Analytics Template, Course Management UI, Responsive HTML Admin">
+  <title>LearnGrid - Admin Dashboard</title>
+
+  <!-- Stylesheets (Local + CDN) -->
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    .layout-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background-color: #0b1622;
+      color: #cbd5e1;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      padding: 18px 20px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      padding: 16px 20px 6px;
+      font-weight: 600;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0 10px 20px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 64px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .search-box {
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Page Container */
+    .page-body {
+      padding: 24px;
+    }
+
+    .card-box {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .welcome-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .welcome-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .welcome-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .kpi-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .stat-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .stat-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background-color: #eff6ff;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .instructor-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      background-color: #ffffff;
+      height: 100%;
+    }
+
+    .instructor-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      object-fit: cover;
+    }
+
+    .instructor-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 991.98px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1050;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.show {
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <i class="bi bi-grid-1x2-fill text-info"></i>
+        <span>LearnGrid</span>
+      </div>
+
+      <div class="sidebar-section-title">Dashboards</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class="active"><i class="bi bi-speedometer2"></i> Admin</a></li>
+        <li><a href="school-dashboard.html"><i class="bi bi-building"></i> School Dashboard</a></li>
+        <li><a href="teacher-dashboard.html"><i class="bi bi-person-workspace"></i> Teacher Dashboard</a></li>
+        <li><a href="student-dashboard.html"><i class="bi bi-mortarboard"></i> Student Dashboard</a></li>
+        <li><a href="ui-widgets.html"><i class="bi bi-columns-gap"></i> UI Widgets</a></li>
+      </ul>
+
+      <div class="sidebar-section-title">Pages</div>
+      <ul class="sidebar-nav">
+        <li><a href="teachers-list.html"><i class="bi bi-people"></i> Teachers List</a></li>
+        <li><a href="teacher-profile.html"><i class="bi bi-person-badge"></i> Teacher Profile</a></li>
+        <li><a href="add-teacher.html"><i class="bi bi-person-plus"></i> Add Teacher</a></li>
+        <li><a href="edit-teacher.html"><i class="bi bi-pencil-square"></i> Edit Teacher</a></li>
+        <li><a href="students-list.html"><i class="bi bi-person-lines-fill"></i> Students List</a></li>
+        <li><a href="student-profile.html"><i class="bi bi-person-vcard"></i> Student Profile</a></li>
+        <li><a href="add-student.html"><i class="bi bi-person-add"></i> Add Student</a></li>
+        <li><a href="edit-student.html"><i class="bi bi-pencil"></i> Edit Student</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-2 w-100">
+          <button class="btn btn-outline-secondary d-lg-none" type="button" id="sidebarToggle" aria-label="Toggle Menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="search-box">
+            <input type="search" class="form-control form-control-sm" placeholder="Search...">
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="#" class="text-secondary"><i class="bi bi-bell fs-5"></i></a>
+          <a href="#" class="text-secondary"><i class="bi bi-gear fs-5"></i></a>
+          <img src="assets/images/admin-avatar.jpg" alt="Admin" class="avatar-sm" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect width=%2240%22 height=%2240%22 rx=%2220%22 fill=%22%230b1622%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2216%22>A</text></svg>'">
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="page-body">
+        <div class="mb-4">
+          <h1 class="h4 fw-bold mb-1">Admin</h1>
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+              <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Admin Dashboard</li>
+            </ol>
+          </nav>
+        </div>
+
+        <!-- Welcome Banner -->
+        <section class="card-box welcome-banner mb-4">
+          <div class="welcome-user">
+            <img src="assets/images/admin-avatar.jpg" alt="Alex" class="welcome-avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%231e293b%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2224%22>A</text></svg>'">
+            <div>
+              <h2 class="h5 fw-bold mb-0">Welcome back, Alex</h2>
+              <small class="text-muted">Admin Dashboard</small>
+            </div>
+          </div>
+
+          <div class="kpi-stats">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-clock-history fs-4 text-primary"></i>
+              <div>
+                <div class="fw-bold">98</div>
+                <small class="text-muted">Training Hours</small>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-journal-bookmark fs-4 text-success"></i>
+              <div>
+                <div class="fw-bold">3</div>
+                <small class="text-muted">Courses</small>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-award fs-4 text-warning"></i>
+              <div>
+                <div class="fw-bold">33%</div>
+                <small class="text-muted">Certifications</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box h-100">
+              <div class="stat-card-top">
+                <span class="stat-icon"><i class="bi bi-book"></i></span>
+                <canvas id="spark1" width="76" height="30"></canvas>
+              </div>
+              <div class="stat-value">23</div>
+              <div class="stat-label">Enrolled Courses</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box h-100">
+              <div class="stat-card-top">
+                <span class="stat-icon"><i class="bi bi-check2-circle"></i></span>
+                <canvas id="spark2" width="76" height="30"></canvas>
+              </div>
+              <div class="stat-value">34</div>
+              <div class="stat-label">Completed Courses</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box h-100">
+              <div class="stat-card-top">
+                <span class="stat-icon"><i class="bi bi-patch-check"></i></span>
+                <canvas id="spark3" width="76" height="30"></canvas>
+              </div>
+              <div class="stat-value">7</div>
+              <div class="stat-label">Certificates Earned</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box h-100">
+              <div class="stat-card-top">
+                <span class="stat-icon"><i class="bi bi-hourglass-split"></i></span>
+                <canvas id="spark4" width="76" height="30"></canvas>
+              </div>
+              <div class="stat-value">89h</div>
+              <div class="stat-label">Learning Hours</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Course Enrollment Chart -->
+        <section class="card-box mb-4">
+          <h2 class="h6 fw-bold mb-3">Course Enrollment</h2>
+          <div style="height: 300px;">
+            <canvas id="enrollmentChart"></canvas>
+          </div>
+        </section>
+
+        <!-- Course Progress & Upcoming Deadlines -->
+        <section class="row g-4 mb-4">
+          <div class="col-lg-6">
+            <div class="card-box h-100">
+              <h2 class="h6 fw-bold mb-3">Course Progress</h2>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead>
+                    <tr class="small text-muted">
+                      <th>Course</th>
+                      <th>Progress</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <div class="fw-semibold">Introduction to Python</div>
+                        <small class="text-muted">Beginner friendly programming basics</small>
+                      </td>
+                      <td style="width: 120px;">
+                        <div class="progress" style="height: 7px;">
+                          <div class="progress-bar bg-success" style="width: 100%;"></div>
+                        </div>
+                      </td>
+                      <td><span class="badge bg-success-subtle text-success">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="fw-semibold">Data Analysis Basics</div>
+                        <small class="text-muted">Learn to work with real datasets</small>
+                      </td>
+                      <td>
+                        <div class="progress" style="height: 7px;">
+                          <div class="progress-bar bg-primary" style="width: 60%;"></div>
+                        </div>
+                      </td>
+                      <td><span class="badge bg-primary-subtle text-primary">In Progress</span></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <div class="fw-semibold">Web Development Fundamentals</div>
+                        <small class="text-muted">HTML, CSS &amp; JavaScript basics</small>
+                      </td>
+                      <td>
+                        <div class="progress" style="height: 7px;">
+                          <div class="progress-bar bg-secondary" style="width: 0%;"></div>
+                        </div>
+                      </td>
+                      <td><span class="badge bg-secondary-subtle text-secondary">Not Started</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card-box h-100">
+              <h2 class="h6 fw-bold mb-3">Upcoming Deadlines</h2>
+              <div class="d-flex flex-column gap-3">
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-2">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="stat-icon"><i class="bi bi-file-earmark-code"></i></span>
+                    <div>
+                      <div class="fw-semibold">Python Final Project</div>
+                      <small class="text-muted">Due in 2 days</small>
+                    </div>
+                  </div>
+                  <span class="badge bg-warning-subtle text-warning">Impact</span>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between border-bottom pb-2">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="stat-icon"><i class="bi bi-question-circle"></i></span>
+                    <div>
+                      <div class="fw-semibold">Data Analysis Quiz</div>
+                      <small class="text-muted">Due next week</small>
+                    </div>
+                  </div>
+                  <span class="badge bg-info-subtle text-info">Upcoming</span>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="stat-icon"><i class="bi bi-laptop"></i></span>
+                    <div>
+                      <div class="fw-semibold">Web Dev Assignment</div>
+                      <small class="text-muted">Due in 2 weeks</small>
+                    </div>
+                  </div>
+                  <span class="badge bg-success-subtle text-success">On Track</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructor Ratings -->
+        <section class="card-box mb-4">
+          <h2 class="h6 fw-bold mb-3">Instructor Ratings</h2>
+          <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg">
+              <div class="instructor-card">
+                <img src="assets/images/instructor-1.jpg" alt="Emma Williams" class="instructor-avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%230d9488%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2222%22>EW</text></svg>'">
+                <div class="fw-semibold small">Emma Williams</div>
+                <div class="text-muted small mb-1">Mathematics Teacher</div>
+                <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="instructor-card">
+                <img src="assets/images/instructor-2.jpg" alt="Noah Patel" class="instructor-avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2222%22>NP</text></svg>'">
+                <div class="fw-semibold small">Noah Patel</div>
+                <div class="text-muted small mb-1">Science Instructor</div>
+                <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="instructor-card">
+                <img src="assets/images/instructor-3.jpg" alt="Olivia Chen" class="instructor-avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%230b1622%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2222%22>OC</text></svg>'">
+                <div class="fw-semibold small">Olivia Chen</div>
+                <div class="text-muted small mb-1">English Literature</div>
+                <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="instructor-card">
+                <img src="assets/images/instructor-4.jpg" alt="Liam Rodriguez" class="instructor-avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%23d97706%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2222%22>LR</text></svg>'">
+                <div class="fw-semibold small">Liam Rodriguez</div>
+                <div class="text-muted small mb-1">History &amp; Civics</div>
+                <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+              <div class="instructor-card">
+                <img src="assets/images/instructor-5.jpg" alt="Sophia Davis" class="instructor-avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%23475569%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2222%22>SD</text></svg>'">
+                <div class="fw-semibold small">Sophia Davis</div>
+                <div class="text-muted small mb-1">Computer Science</div>
+                <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upcoming Class -->
+        <section class="card-box mb-4">
+          <div class="d-flex align-items-center gap-3">
+            <span class="stat-icon"><i class="bi bi-easel"></i></span>
+            <div>
+              <h2 class="h6 fw-bold mb-1">Upcoming Class</h2>
+              <div class="small"><strong>Subject:</strong> Mathematics</div>
+              <div class="small text-muted"><strong>Topic:</strong> Algebra - Linear Equations</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Local Asset Verification Note -->
+        <section class="card-box border-start border-4 border-info">
+          <div class="d-flex align-items-start gap-3">
+            <span class="stat-icon"><i class="bi bi-shield-check"></i></span>
+            <div class="small">
+              <h2 class="h6 fw-bold mb-1">Local Asset Verification (bootstrap.bundle.min.js)</h2>
+              <p class="text-muted mb-0">
+                Verify that <code>assets/js/bootstrap.bundle.min.js</code> is not 0 KB or an HTML error page—open it in Notepad++ or your browser and check whether the first line contains a <code>/*!</code> or <code>Bootstrap v5.3.3</code> comment.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts (Cleaned up, no duplicates) -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    // Mobile sidebar toggle
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    const sidebar = document.getElementById("sidebar");
+    if (sidebarToggle && sidebar) {
+      sidebarToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+      });
+    }
+
+    // Mini sparklines
+    function drawSparkline(canvasId, data, color) {
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+      new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: data.map((_, i) => i + 1),
+          datasets: [{
+            data: data,
+            borderColor: color,
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.35
+          }]
+        },
+        options: {
+          responsive: false,
+          plugins: { legend: { display: false }, tooltip: { enabled: false } },
+          scales: { x: { display: false }, y: { display: false } }
+        }
+      });
+    }
+
+    drawSparkline("spark1", [12, 18, 15, 22, 19, 25], "#2563eb");
+    drawSparkline("spark2", [10, 14, 20, 24, 28, 34], "#0d9488");
+    drawSparkline("spark3", [2, 3, 3, 5, 6, 7], "#0284c7");
+    drawSparkline("spark4", [45, 58, 62, 74, 81, 89], "#d97706");
+
+    // Course Enrollment mixed chart
+    const enrollmentCtx = document.getElementById("enrollmentChart");
+    if (enrollmentCtx) {
+      new Chart(enrollmentCtx, {
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          datasets: [
+            {
+              type: "bar",
+              label: "Completion",
+              data: [52, 58, 64, 70, 76, 82, 74, 68, 72, 75, 71, 69],
+              backgroundColor: "#0d9488",
+              borderRadius: 4,
+              barPercentage: 0.45
+            },
+            {
+              type: "line",
+              label: "Enrollment",
+              data: [68, 74, 82, 96, 92, 108, 98, 90, 95, 102, 94, 92],
+              borderColor: "#2563eb",
+              backgroundColor: "#2563eb",
+              tension: 0.25,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 120 }
+          }
+        }
+      });
+    }
+  </script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

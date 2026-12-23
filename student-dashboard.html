@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LearnGrid - Student Dashboard page for LMS Admin Dashboard HTML Template.">
+  <title>Student Dashboard - LearnGrid Admin Dashboard</title>
+
+  <!-- Stylesheets (Local + CDN) -->
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    .layout-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background-color: #0b1622;
+      color: #cbd5e1;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-brand {
+      padding: 18px 20px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      padding: 16px 20px 6px;
+      font-weight: 600;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0 10px 20px;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      background-color: #0d9488;
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 64px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .search-box {
+      max-width: 360px;
+      width: 100%;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Page Container */
+    .page-body {
+      padding: 24px;
+    }
+
+    .card-box {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: #f0fdfa;
+      color: #0d9488;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .btn-teal {
+      background-color: #0d9488;
+      border-color: #0d9488;
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background-color: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    @media (max-width: 991.98px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1050;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.show {
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <i class="bi bi-grid-1x2-fill text-info"></i>
+        <span>LearnGrid</span>
+      </div>
+
+      <div class="sidebar-section-title">Dashboards</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><i class="bi bi-speedometer2"></i> Admin</a></li>
+        <li><a href="school-dashboard.html"><i class="bi bi-building"></i> School Dashboard</a></li>
+        <li><a href="teacher-dashboard.html"><i class="bi bi-person-workspace"></i> Teacher Dashboard</a></li>
+        <li><a href="student-dashboard.html" class="active"><i class="bi bi-mortarboard"></i> Student Dashboard</a></li>
+        <li><a href="ui-widgets.html"><i class="bi bi-columns-gap"></i> UI Widgets</a></li>
+      </ul>
+
+      <div class="sidebar-section-title">Pages</div>
+      <ul class="sidebar-nav">
+        <li><a href="teachers-list.html"><i class="bi bi-people"></i> Teachers List</a></li>
+        <li><a href="teacher-profile.html"><i class="bi bi-person-badge"></i> Teacher Profile</a></li>
+        <li><a href="add-teacher.html"><i class="bi bi-person-plus"></i> Add Teacher</a></li>
+        <li><a href="edit-teacher.html"><i class="bi bi-pencil-square"></i> Edit Teacher</a></li>
+        <li><a href="students-list.html"><i class="bi bi-person-lines-fill"></i> Students List</a></li>
+        <li><a href="student-profile.html"><i class="bi bi-person-vcard"></i> Student Profile</a></li>
+        <li><a href="add-student.html"><i class="bi bi-person-add"></i> Add Student</a></li>
+        <li><a href="edit-student.html"><i class="bi bi-pencil"></i> Edit Student</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-2 w-100">
+          <button class="btn btn-outline-secondary d-lg-none" type="button" id="sidebarToggle" aria-label="Toggle Menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="search-box">
+            <input type="search" class="form-control form-control-sm" placeholder="Search courses, lessons...">
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="#" class="text-secondary"><i class="bi bi-bell fs-5"></i></a>
+          <a href="#" class="text-secondary"><i class="bi bi-gear fs-5"></i></a>
+          <img src="assets/images/admin-avatar.jpg" alt="Admin" class="avatar-sm" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect width=%2240%22 height=%2240%22 rx=%2220%22 fill=%22%230b1622%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22Arial%22 font-size=%2216%22>A</text></svg>'">
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="page-body">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <div>
+            <h1 class="h4 fw-bold mb-1">Student Dashboard</h1>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Student Dashboard</li>
+              </ol>
+            </nav>
+          </div>
+          <a href="student-profile.html" class="btn btn-teal btn-sm">
+            <i class="bi bi-person-vcard me-1"></i> View Profile
+          </a>
+        </div>
+
+        <!-- KPI Strip -->
+        <section class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box d-flex align-items-center gap-3">
+              <span class="stat-icon"><i class="bi bi-book-half"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0">4</div>
+                <small class="text-muted">Enrolled Courses</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box d-flex align-items-center gap-3">
+              <span class="stat-icon"><i class="bi bi-check2-square"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0">2</div>
+                <small class="text-muted">Completed</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box d-flex align-items-center gap-3">
+              <span class="stat-icon"><i class="bi bi-clock"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0">36h</div>
+                <small class="text-muted">Study Time (Month)</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card-box d-flex align-items-center gap-3">
+              <span class="stat-icon"><i class="bi bi-award text-warning"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0">3.88</div>
+                <small class="text-muted">Current GPA</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Study Chart & Continue Learning -->
+        <section class="row g-4 mb-4">
+          <div class="col-lg-7">
+            <div class="card-box h-100">
+              <h2 class="h6 fw-bold mb-3">Weekly Study Hours</h2>
+              <div style="height: 270px;">
+                <canvas id="studyHoursChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-box h-100">
+              <h2 class="h6 fw-bold mb-3">Continue Learning</h2>
+              <div class="d-flex flex-column gap-3 small">
+                <div class="p-3 rounded border">
+                  <div class="fw-semibold mb-1">Data Analysis Basics</div>
+                  <div class="text-muted mb-2">Module 4: Pandas Filtering</div>
+                  <div class="progress" style="height: 6px;">
+                    <div class="progress-bar bg-primary" style="width: 74%;"></div>
+                  </div>
+                </div>
+                <div class="p-3 rounded border">
+                  <div class="fw-semibold mb-1">Web Development Fundamentals</div>
+                  <div class="text-muted mb-2">Module 3: Flexbox &amp; Grid</div>
+                  <div class="progress" style="height: 6px;">
+                    <div class="progress-bar bg-success" style="width: 52%;"></div>
+                  </div>
+                </div>
+                <div class="p-3 rounded border bg-light">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <div class="fw-semibold">Upcoming Quiz</div>
+                      <div class="text-muted">Linear Equations &bull; Tomorrow</div>
+                    </div>
+                    <span class="badge bg-warning-subtle text-warning">Due</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Course Table -->
+        <section class="card-box">
+          <h2 class="h6 fw-bold mb-3">My Courses</h2>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-muted">
+                  <th>Course</th>
+                  <th>Instructor</th>
+                  <th>Progress</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-semibold small">Introduction to Python</td>
+                  <td class="small">Sophia Davis</td>
+                  <td style="width: 150px;">
+                    <div class="progress" style="height: 6px;">
+                      <div class="progress-bar bg-success" style="width: 100%;"></div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-success-subtle text-success">Completed</span></td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold small">Data Analysis Basics</td>
+                  <td class="small">Noah Patel</td>
+                  <td>
+                    <div class="progress" style="height: 6px;">
+                      <div class="progress-bar bg-primary" style="width: 74%;"></div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-primary-subtle text-primary">In Progress</span></td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold small">Web Development Fundamentals</td>
+                  <td class="small">Olivia Chen</td>
+                  <td>
+                    <div class="progress" style="height: 6px;">
+                      <div class="progress-bar bg-info" style="width: 52%;"></div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-info-subtle text-info">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    const sidebar = document.getElementById("sidebar");
+    if (sidebarToggle && sidebar) {
+      sidebarToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+      });
+    }
+
+    const studyCtx = document.getElementById("studyHoursChart");
+    if (studyCtx) {
+      new Chart(studyCtx, {
+        type: "line",
+        data: {
+          labels: ["Sun", "Mon", "Tue", "Wed", "Thu", "Sat"],
+          datasets: [{
+            label: "Hours",
+            data: [1.5, 2.2, 1.8, 2.5, 2.0, 1.4],
+            borderColor: "#0d9488",
+            backgroundColor: "rgba(13, 148, 136, 0.14)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true }
+          }
+        }
+      });
+    }
+  </script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

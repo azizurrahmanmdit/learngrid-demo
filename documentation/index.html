@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnGrid - Documentation</title>
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    .doc-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .doc-sidebar {
+      width: 250px;
+      background-color: #0b1622;
+      color: #cbd5e1;
+      padding: 24px 18px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .doc-brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .doc-version {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 22px;
+    }
+
+    .doc-nav {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-nav li {
+      margin-bottom: 6px;
+    }
+
+    .doc-nav a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .doc-nav a:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .doc-main {
+      flex-grow: 1;
+      padding: 32px;
+      max-width: 980px;
+    }
+
+    .doc-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .doc-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #0b1622;
+    }
+
+    pre {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      margin: 12px 0 0;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 13px;
+    }
+
+    .tree-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 13px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 900px) {
+      .doc-layout {
+        flex-direction: column;
+      }
+
+      .doc-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+
+      .doc-main {
+        padding: 20px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <div class="doc-brand">LearnGrid Docs</div>
+      <div class="doc-version">HTML5 &amp; Bootstrap 5 Template</div>
+      <ul class="doc-nav">
+        <li><a href="#overview">1. Overview</a></li>
+        <li><a href="#folder-structure">2. Folder Structure</a></li>
+        <li><a href="#edit-files">3. Editing HTML &amp; CSS</a></li>
+        <li><a href="#edit-charts">4. Updating Chart Data</a></li>
+        <li><a href="#replace-images">5. Replacing Images &amp; Fonts</a></li>
+        <li><a href="#checklist">6. Pre-Submission Checklist</a></li>
+      </ul>
+    </aside>
+
+    <main class="doc-main">
+      <div class="doc-card" id="overview">
+        <h1 class="h3 fw-bold mb-2">LearnGrid Admin Dashboard Documentation</h1>
+        <p class="text-muted mb-0">
+          Thank you for purchasing <strong>LearnGrid</strong>. This template runs directly in the browser without Node.js, npm, or build tools. Open <code>index.html</code> in Google Chrome or any modern browser to preview.
+        </p>
+      </div>
+
+      <div class="doc-card" id="folder-structure">
+        <h2>2. Folder Structure</h2>
+        <div class="tree-box">learngrid-template/
+├── index.html
+├── school-dashboard.html
+├── teacher-dashboard.html
+├── student-dashboard.html
+├── ui-widgets.html
+├── teachers-list.html
+├── teacher-profile.html
+├── add-teacher.html
+├── edit-teacher.html
+├── students-list.html
+├── student-profile.html
+├── add-student.html
+├── edit-student.html
+├── assets/
+│   ├── css/
+│   │   ├── bootstrap.min.css
+│   │   ├── style.css
+│   │   └── responsive.css
+│   ├── js/
+│   │   ├── bootstrap.bundle.min.js
+│   │   ├── chart.min.js
+│   │   └── main.js
+│   ├── images/
+│   └── fonts/
+└── documentation/
+    └── index.html</div>
+      </div>
+
+      <div class="doc-card" id="edit-files">
+        <h2>3. Editing HTML &amp; CSS Files</h2>
+        <p>
+          Each dashboard and management screen is a standalone HTML page linked to shared stylesheets in <code>assets/css/</code>.
+        </p>
+        <ul>
+          <li><strong>Sidebar &amp; Topbar:</strong> Edit the <code>&lt;aside class="sidebar"&gt;</code> and <code>&lt;header class="topbar"&gt;</code> blocks in the HTML files.</li>
+          <li><strong>Colors &amp; Cards:</strong> Update hex color values directly inside <code>assets/css/style.css</code> (for example <code>#0b1622</code> for the sidebar and <code>#0d9488</code> for teal accents).</li>
+          <li><strong>Mobile Drawer Rules:</strong> Adjust breakpoints and spacing in <code>assets/css/responsive.css</code>.</li>
+        </ul>
+      </div>
+
+      <div class="doc-card" id="edit-charts">
+        <h2>4. Updating Chart Data</h2>
+        <p>
+          Charts are initialized in <code>assets/js/main.js</code> using Chart.js. Open <code>assets/js/main.js</code> and edit the <code>labels</code> and <code>data</code> arrays for the target canvas ID.
+        </p>
+        <pre><code>// Example: Course Enrollment Chart in assets/js/main.js
+datasets: [
+  {
+    type: "bar",
+    label: "Completion",
+    data: [52, 58, 64, 70, 76, 82, 74, 68, 72, 75, 71, 69],
+    backgroundColor: "#0d9488"
+  },
+  {
+    type: "line",
+    label: "Enrollment",
+    data: [68, 74, 82, 96, 92, 108, 98, 90, 95, 102, 94, 92],
+    borderColor: "#2563eb"
+  }
+]</code></pre>
+      </div>
+
+      <div class="doc-card" id="replace-images">
+        <h2>5. Replacing Images &amp; Offline Fonts</h2>
+        <ul>
+          <li><strong>Avatars:</strong> Place square images inside <code>assets/images/</code> using the exact filenames: <code>admin-avatar.jpg</code>, <code>instructor-1.jpg</code> through <code>instructor-5.jpg</code>, and <code>student-avatar.jpg</code>.</li>
+          <li><strong>Icons &amp; Fonts:</strong> Store local <code>.woff2</code> / <code>.ttf</code> font files in <code>assets/fonts/</code> and verify relative paths in your stylesheet so the template works offline with zero 404 errors.</li>
+        </ul>
+      </div>
+
+      <div class="doc-card" id="checklist">
+        <h2>6. Pre-Submission Checklist</h2>
+        <ul class="mb-0">
+          <li>Verify all sidebar links resolve between dashboard and CRUD pages.</li>
+          <li>Test mobile sidebar toggle below <code>992px</code> width.</li>
+          <li>Confirm all local <code>assets/</code> paths work with internet disabled.</li>
+          <li>Remove unused temporary files before archiving into a <code>.zip</code> package.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
